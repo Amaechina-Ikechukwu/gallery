@@ -133,10 +133,20 @@ const generateImagesArray = (count) => {
     const baseId = validPicsumIds[(i - 1) % validPicsumIds.length];
     const uniqueId = baseId + Math.floor((i - 1) / validPicsumIds.length) * 3;
 
+    let width = 600;
+    let height = 400;
+    if (i % 3 === 0) {
+      height = 600; // 1:1
+    } else if (i % 5 === 0) {
+      height = 800; // 3:4
+    } else if (i % 7 === 0) {
+      height = 900; // 2:3
+    }
+
     images.push({
       id: i,
       title: `${categoryData.titles[itemIndex]} ${Math.ceil(i / 4)}`,
-      url: `https://picsum.photos/id/${uniqueId}/600/400`,
+      url: `https://picsum.photos/id/${uniqueId}/${width}/${height}`,
       category: category,
       description: categoryData.descriptions[itemIndex],
     });

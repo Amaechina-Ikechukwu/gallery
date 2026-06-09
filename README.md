@@ -1,21 +1,18 @@
 # Image Gallery App
 
-A modern, responsive web application for browsing, searching, and managing a curated collection of beautiful images. Built with React, Vite, and Tailwind CSS.
+A highly polished, immersive web application for browsing, searching, and managing a curated collection of beautiful images. Built with React, Vite, and Tailwind CSS.
 
 ## 🎯 Features
 
-- **Browse Gallery** - Explore a curated collection of images across multiple categories
-- **Search Functionality** - Quickly find images by title using real-time search
-- **Category Filtering** - Filter images by categories: Nature, City, Food, and People
-- **Favorites Management** - Save your favorite images with persistent storage using localStorage
-- **Responsive Design** - Beautiful UI that works seamlessly on desktop, tablet, and mobile devices
-- **Pagination** - Load more images on demand for better performance
-- **Multiple Pages**:
-  - **Home** - Landing page with app introduction and call-to-action
-  - **Gallery** - Main browsing experience with search and filters
-  - **Favorites** - View your saved favorite images
-  - **About** - Information about the application
-- **Modern UI** - Built with Tailwind CSS and Material-UI components
+- **Immersive Fullscreen Home** - A landing page featuring a fullscreen landscape background, clean reveal animations, and a top-aligned transparent navigation menu.
+- **Masonry Grid Gallery** - A Pinterest-style fluid masonry layout on the gallery page with dynamic image aspect ratios (1:1, 3:4, 2:3, 3:2) for a natural, modern image layout.
+- **Floating Search FAB** - A floating action search button in the bottom-right corner that expands horizontally with a liquid-glass search input box to filter images in real-time.
+- **Infinite Scrolling** - Completely buttonless image loading powered by `IntersectionObserver` that automatically appends more images as the user scrolls.
+- **Linear Gradient Labels** - Card titles and categories directly overlay the image on a custom bottom-to-top linear gradient (solid dark to transparent) to keep visual focus entirely on the media.
+- **Unified Glass Popup Preview** - Clicking any image launches a large, dark glassmorphic modal preview containing a unified top-right glass action bar (Close & Download).
+- **Persistent Favorites** - A dedicated favorites page displaying your saved images with local storage persistence, set against a dark-tinted landscape backdrop.
+- **Glassmorphic Aesthetics** - Sleek, modern cards using thin border highlights and low-opacity backdrops to emulate an iPhone liquid-glass design.
+- **Social Links Integration** - Floating, top-right GitHub and Twitter (X) icons mapped to your personal profiles globally in the header.
 
 ## 📋 Project Structure
 
@@ -23,30 +20,25 @@ A modern, responsive web application for browsing, searching, and managing a cur
 image-gallery-app/
 ├── src/
 │   ├── components/          # Reusable UI components
-│   │   ├── CategoryFilter.jsx    # Category selection buttons
-│   │   ├── Footer.jsx           # App footer
-│   │   ├── GalleryGrid.jsx       # Grid layout for images
-│   │   ├── ImageCard.jsx         # Individual image card component
-│   │   ├── Navbar.jsx            # Navigation bar
-│   │   └── SearchBar.jsx         # Search input component
+│   │   ├── GalleryGrid.jsx       # Masonry grid loader
+│   │   ├── ImageCard.jsx         # Image card with popups and gradient text
+│   │   └── Navbar.jsx            # Transparent top nav and social links
 │   ├── context/             # React Context for state management
 │   │   └── FavoritesContext.jsx  # Favorites state and localStorage
 │   ├── pages/               # Page components
-│   │   ├── About.jsx        # About page
-│   │   ├── Favorites.jsx    # Favorites page
-│   │   ├── Gallery.jsx      # Gallery page with search/filter
-│   │   └── Home.jsx         # Home/landing page
+│   │   ├── About.jsx        # Glassmorphic about page
+│   │   ├── Favorites.jsx    # Favorites view with masonry grid
+│   │   ├── Gallery.jsx      # Immersive gallery page with floating search & scroll
+│   │   └── Home.jsx         # Fullscreen landing page with parallax scroll
 │   ├── data/
-│   │   └── images.js        # Image data with metadata
-│   ├── App.jsx              # Main app component with routing
-│   ├── main.jsx             # Entry point
-│   └── index.css            # Global styles
-├── public/                  # Static assets
+│   │   └── images.js        # Dynamic 500-image generator with varying aspect ratios
+│   ├── App.jsx              # App component with routing
+│   ├── main.jsx             # React entry point
+│   └── index.css            # Tailwind theme configurations and custom scrollbars
+├── public/                  # Static assets & custom camera favicon
 ├── package.json             # Dependencies and scripts
 ├── vite.config.js           # Vite configuration
-├── eslint.config.js         # ESLint configuration
-├── index.html               # HTML entry point
-└── README.md                # This file
+└── index.html               # Entry point
 ```
 
 ## 🛠️ Tech Stack
@@ -54,30 +46,26 @@ image-gallery-app/
 - **Frontend Framework**: React 19.2
 - **Build Tool**: Vite 8.0
 - **Styling**:
-  - Tailwind CSS 4.3
-  - Emotion (CSS-in-JS)
-  - Material-UI 9.0
+  - Tailwind CSS 4.3 (native theme configurations, custom scrollbars, keyframe animations)
+  - Material-UI 9.0 (modal preview components)
 - **Routing**: React Router DOM 7.16
-- **Icons**: React Icons 5.6
-- **Code Quality**: ESLint with React plugins
+- **Icons**: React Icons 5.6 (including FontAwesome 6 icons)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js (v18 or higher)
 - npm or yarn package manager
 
 ### Installation
 
-1. **Clone the repository**
-
+1. **Navigate to the repository**
    ```bash
-   cd image-gallery-app
+   cd image-gallery
    ```
 
 2. **Install dependencies**
-
    ```bash
    npm install
    ```
@@ -86,7 +74,7 @@ image-gallery-app/
    ```bash
    npm run dev
    ```
-   The app will be available at `http://localhost:5173`
+   The app will run at `http://localhost:5173`
 
 ## 📦 Available Scripts
 
@@ -95,90 +83,33 @@ image-gallery-app/
 - **`npm run preview`** - Preview the production build locally
 - **`npm run lint`** - Run ESLint to check code quality
 
-## 📷 Image Data
+## 📷 Dynamic Image Data
 
-Images are organized into 4 categories with rich metadata:
+The application generates **500 images** dynamically with rich metadata. Images are divided into four main categories: **Nature, City, Food, and People**.
 
-- **Nature** - Landscapes, mountains, forests, nature scenes (10 images)
-- **City** - Urban environments, cityscapes, architecture (10 images)
-- **Food** - Culinary photography, dishes, meals (10 images)
-- **People** - Portraits, street photography, people moments (10 images)
-
-Each image includes:
-
-- Unique ID
-- Title
-- Description
-- Category
-- Image URL
-
-## ⭐ How to Use
-
-1. **Browse the Gallery**
-   - Navigate to the Gallery page from the home page or navbar
-   - View all available images in a responsive grid layout
-
-2. **Search Images**
-   - Use the search bar to find images by title
-   - Search results update in real-time as you type
-
-3. **Filter by Category**
-   - Click category buttons to filter images
-   - Select "All" to view the entire collection
-
-4. **Add to Favorites**
-   - Click the heart icon on any image card to favorite it
-   - Favorites are automatically saved to your browser's local storage
-
-5. **View Favorites**
-   - Navigate to the Favorites page to see all your saved images
-   - Manage your collection from a dedicated favorites page
-
-6. **Load More**
-   - Scroll to the bottom of the gallery and click "Show More" to load additional images
-   - Improves performance by lazy-loading content
+To support the masonry layout, images are generated with cycling vertical and horizontal dimensions:
+- **Square (1:1)**
+- **Portrait (3:4)**
+- **Portrait (2:3)**
+- **Landscape (3:2)**
 
 ## 💾 Data Persistence
 
-The app uses **localStorage** to persist favorites:
+Favorites are persisted locally using **localStorage**:
+- Favorites are automatically saved when you click the heart icon on any image.
+- Works entirely on the client-side with zero backend dependencies.
+- Persistent across browser restarts and sessions.
 
-- Favorites are automatically saved when you add/remove images
-- Favorites persist across browser sessions
-- No backend server required
+## 🎨 Design Guidelines
 
-## 🎨 Responsive Design
-
-The app is fully responsive with breakpoints for:
-
-- Mobile (xs)
-- Tablet (sm, md)
-- Desktop (lg)
-- Large Desktop (xl)
-
-All components adapt seamlessly to different screen sizes.
-
-## 📝 Notes
-
-- This is a demo application with mock image data
-- No backend API is required
-- All images are loaded from URLs in the data file
-- Favorites are stored locally in the browser
-
-## 🔮 Future Enhancements
-
-Potential features for expansion:
-
-- Image detail/modal view
-- User authentication
-- Cloud-based favorites sync
-- Image upload functionality
-- Advanced filtering options
-- Image sharing capabilities
-- Dark mode theme
+The site features a consistent dark-theme glass design:
+- **Thin Scrollbar**: Set globally in `index.css` to occupy only `6px` of width with semi-transparent indicators.
+- **Spacious Layouts**: Clean page containers with a top safety zone to keep grids separate from the navbar.
+- **Subtle Borders**: Rounded card corners are limited to `rounded-lg` (8px) and tech tags to `rounded-md` (6px) to avoid bulkiness.
 
 ## 📄 License
 
-This project is created as coursework for educational purposes.
+This project is created for educational purposes.
 
 ---
 

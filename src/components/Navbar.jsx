@@ -1,82 +1,59 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { FaImages, FaHeart, FaHome, FaInfoCircle, FaBars, FaTimes } from "react-icons/fa";
-
-const links = [
-  { to: "/", label: "Home", icon: FaHome },
-  { to: "/gallery", label: "Gallery", icon: FaImages },
-  { to: "/favorites", label: "Favorites", icon: FaHeart },
-  { to: "/about", label: "About", icon: FaInfoCircle },
-];
+import { Link } from "react-router-dom";
+import { FaGithub } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 export default function Navbar() {
-  const { pathname } = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16">
-          <Link to="/" className="flex items-center gap-2 text-lg sm:text-xl font-bold text-gray-800" onClick={() => setMenuOpen(false)}>
-            <FaImages className="text-blue-600" />
-            <span className="hidden xs:inline">ImageGallery</span>
-            <span className="xs:hidden">IG</span>
-          </Link>
+    <header className="absolute top-0 left-0 right-0 py-8 px-6 sm:px-12 flex justify-center items-center z-50 select-none animate-fade-in">
+      {/* Centered Navigation Menu */}
+      <nav className="flex gap-6 sm:gap-8 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+        <Link
+          to="/"
+          className="text-white hover:text-gray-300 transition-colors"
+        >
+          Home
+        </Link>
+        <Link
+          to="/gallery"
+          className="text-white hover:text-gray-300 transition-colors"
+        >
+          Gallery
+        </Link>
+        <Link
+          to="/favorites"
+          className="text-white hover:text-gray-300 transition-colors"
+        >
+          Favorites
+        </Link>
+        <Link
+          to="/about"
+          className="text-white hover:text-gray-300 transition-colors"
+        >
+          About
+        </Link>
+      </nav>
 
-          <button
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="sm:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
-          </button>
-
-          <div className="hidden sm:flex gap-1">
-            {links.map(({ to, label, icon: Icon }) => {
-              const isActive = pathname === to;
-              return (
-                <Link
-                  key={to}
-                  to={to}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-blue-50 text-blue-700"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                  }`}
-                >
-                  <Icon />
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+      {/* Floating Top-Right Social Links */}
+      <div className="absolute right-6 sm:right-12 flex gap-4 text-white/70">
+        <a
+          href="https://github.com/Amaechina-Ikechukwu"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-white transition-colors"
+          aria-label="GitHub"
+        >
+          <FaGithub size={18} />
+        </a>
+        <a
+          href="https://x.com/iam_ikay1"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-white transition-colors"
+          aria-label="X (Twitter)"
+        >
+          <FaXTwitter size={18} />
+        </a>
       </div>
-
-      {menuOpen && (
-        <div className="sm:hidden border-t border-gray-200 bg-white">
-          <div className="max-w-7xl mx-auto px-4 py-2 space-y-1">
-            {links.map(({ to, label, icon: Icon }) => {
-              const isActive = pathname === to;
-              return (
-                <Link
-                  key={to}
-                  to={to}
-                  onClick={() => setMenuOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-blue-50 text-blue-700"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-                  }`}
-                >
-                  <Icon className="text-lg" />
-                  {label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }

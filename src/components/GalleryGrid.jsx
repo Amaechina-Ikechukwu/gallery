@@ -11,9 +11,15 @@ export default function GalleryGrid({ images }) {
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
-      {images.map((image) => (
-        <ImageCard key={image.id} image={image} />
+    <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 sm:gap-6 [column-fill:_balance]">
+      {images.map((image, idx) => (
+        <div
+          key={image.id}
+          className="break-inside-avoid mb-4 sm:mb-6 opacity-0 animate-reveal-fast"
+          style={{ animationDelay: `${(idx % 24) * 0.04}s` }}
+        >
+          <ImageCard image={image} />
+        </div>
       ))}
     </div>
   );
